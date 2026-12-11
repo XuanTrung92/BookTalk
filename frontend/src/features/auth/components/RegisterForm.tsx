@@ -1,5 +1,5 @@
 "use client";
-
+import Link from "next/link";
 import { useState } from "react";
 import { registerFormClasses } from "@/common/styles/RegisterForm.styles";
 import type { RegisterFormData } from "@/types/auth";
@@ -142,7 +142,15 @@ export default function RegisterForm() {
         >
           {isLoading ? "Đang đăng ký…" : "Đăng ký"}
         </button>
-
+        <p className="text-center text-sm">
+          Đã có tài khoản?{" "}
+          <Link
+            href="/login"
+            className="font-semibold underline underline-offset-4"
+          >
+            Đăng nhập
+          </Link>
+        </p>
         {isError && <p role="alert">Không thể đăng ký. Vui lòng thử lại.</p>}
       </div>
     </section>

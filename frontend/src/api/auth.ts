@@ -1,5 +1,9 @@
 import { apiClient } from "./client";
-import type { RegisterRequest, RegisterResponse } from "@/types/auth";
+import type {
+  LoginRequest,
+  RegisterRequest,
+  RegisterResponse,
+} from "@/types/auth";
 
 async function registerAccount(
   payload: RegisterRequest,
@@ -12,4 +16,8 @@ async function registerAccount(
   return response.data;
 }
 
-export { registerAccount };
+async function loginAccount(payload: LoginRequest): Promise<void> {
+  await apiClient.post("/auth/login", payload);
+}
+
+export { registerAccount, loginAccount };

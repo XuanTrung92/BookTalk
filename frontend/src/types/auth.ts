@@ -14,4 +14,14 @@ interface RegisterFormData extends RegisterRequest {
   confirmPassword: string;
 }
 
-export type { RegisterRequest, RegisterResponse, RegisterFormData };
+interface LoginRequest {
+  email: string;
+  password: string;
+}
+
+export type {
+  RegisterRequest,
+  RegisterResponse,
+  RegisterFormData,
+  LoginRequest,
+};

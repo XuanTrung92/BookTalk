@@ -1,3 +1,12 @@
-export default function LoginPage() {
-  return <h1 className="text-3xl font-semibold tracking-tight">Đăng nhập</h1>;
+import type { Metadata } from "next";
+import LoginForm from "@/features/auth/components/LoginForm";
+
+export const metadata: Metadata = {
+  title: "Đăng nhập | BookTalk",
+};
+
+function LoginPage() {
+  return <LoginForm />;
 }
+
+export default LoginPage;
