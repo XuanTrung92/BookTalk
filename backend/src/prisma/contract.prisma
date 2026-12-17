@@ -7,7 +7,7 @@ enum UserRole {
 
 model User {
   id           Uuid               @id @onCreate(uuid())
-  email        String             @unique
+  email        Varchar(255)       @unique
   passwordHash String
   role         UserRole           @default(USER)
   createdAt    DateTime           @default(now()) @onCreate(now())
@@ -24,7 +24,7 @@ model UserProfile {
   bio         Varchar(500)?
   updatedAt   temporal.UpdatedAt
 
-  user User @relation(fields: [userId], references: [id])
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
 
 model Session {
@@ -35,5 +35,7 @@ model Session {
   expiresAt DateTime
   revokedAt DateTime?
 
-  user User @relation(fields: [userId], references: [id])
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
 }

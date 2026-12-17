@@ -1,13 +1,21 @@
 interface RegisterRequest {
-  username: string;
+  displayName: string;
   email: string;
   password: string;
 }
 
+interface UserProfileSummary {
+  displayName: string;
+  avatarUrl: string | null;
+  bio: string | null;
+}
+
 interface RegisterResponse {
   id: string;
-  username: string;
   email: string;
+  role: "USER" | "ADMIN";
+  createdAt: string;
+  profile: UserProfileSummary | null;
 }
 
 interface RegisterFormData extends RegisterRequest {
@@ -21,6 +29,7 @@ interface LoginRequest {
 
 export type {
   RegisterRequest,
+  UserProfileSummary,
   RegisterResponse,
   RegisterFormData,
   LoginRequest,
